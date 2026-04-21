@@ -1,0 +1,7 @@
+{
+  "name": "infaqu",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
