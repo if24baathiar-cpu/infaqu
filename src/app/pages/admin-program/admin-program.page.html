@@ -1,0 +1,317 @@
+<ion-header>
+  <ion-toolbar class="admin-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin-dashboard" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Kelola Program</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="openTambah()">
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="program-kelola-content">
+
+  <div class="prog-hero">
+    <div class="prog-hero-text">
+      <h2>Program Infaq <span>Aktif</span></h2>
+      <p>{{ programs.length }} program terdaftar</p>
+    </div>
+
+    <ion-button class="btn-tambah" (click)="openTambah()">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Tambah
+    </ion-button>
+  </div>
+
+  <div class="prog-list" *ngIf="programs.length > 0">
+
+    <div
+      class="prog-item anim-fade-up"
+      *ngFor="let p of programs; let i = index"
+      [style.animation-delay]="(i * 0.07) + 's'"
+    >
+
+      <div class="prog-item-header">
+        <div class="prog-icon-box">
+          <ion-icon [name]="p.icon"></ion-icon>
+        </div>
+
+        <div class="prog-item-meta">
+          <span class="prog-item-kat">{{ p.kategori }}</span>
+          <h3 class="prog-item-judul">{{ p.judul }}</h3>
+
+          <span class="prog-item-tgl">
+            {{ p.tanggalMulai | date:'dd MMM yyyy' }} - {{ p.tanggalSelesai | date:'dd MMM yyyy' }}
+          </span>
+        </div>
+
+        <span class="prog-pct-badge" [class.done]="getPct(p) >= 100">
+          {{ getPct(p) }}%
+        </span>
+      </div>
+
+      <p class="prog-item-desc">{{ p.deskripsi }}</p>
+
+      <div class="prog-bar">
+        <div class="prog-bar-fill" [style.width.%]="getPct(p)"></div>
+      </div>
+
+      <div class="prog-bar-stats">
+        <span class="green-text">
+          {{ p.terkumpul | currency:'IDR':'Rp ':'1.0-0' }}
+        </span>
+
+        <span class="muted-text">
+          dari {{ p.target | currency:'IDR':'Rp ':'1.0-0' }}
+        </span>
+      </div>
+
+      <div class="prog-item-actions">
+        <ion-button fill="outline" size="small" class="btn-edit" (click)="openEdit(p)">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Edit
+        </ion-button>
+
+        <ion-button fill="outline" size="small" class="btn-donasi-prog" (click)="lihatDonasi(p)">
+          <ion-icon name="list-outline" slot="start"></ion-icon>
+          Donasi
+        </ion-button>
+
+        <ion-button fill="outline" size="small" class="btn-hapus" (click)="konfirmasiHapus(p)">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Hapus
+        </ion-button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="empty-prog" *ngIf="programs.length === 0">
+    <ion-icon name="ribbon-outline"></ion-icon>
+    <p>Belum ada program. Tambahkan yang pertama!</p>
+
+    <ion-button class="btn-primary" (click)="openTambah()">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Tambah Program
+    </ion-button>
+  </div>
+
+</ion-content>
+
+<div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+  <div class="modal-sheet" (click)="$event.stopPropagation()">
+
+    <div class="modal-handle"></div>
+
+    <div class="modal-head">
+      <h3>{{ isEdit ? 'Edit Program' : 'Tambah Program Baru' }}</h3>
+
+      <ion-button fill="clear" (click)="closeForm()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="modal-form-body">
+
+      <div class="mfg">
+        <label>
+          <ion-icon name="text-outline"></ion-icon>
+          Judul Program
+        </label>
+
+        <ion-input
+          [(ngModel)]="form.judul"
+          placeholder="cth: Beasiswa Anak Yatim"
+          class="mf-input"
+        ></ion-input>
+      </div>
+
+      <div class="mfg">
+        <label>
+          <ion-icon name="document-text-outline"></ion-icon>
+          Deskripsi
+        </label>
+
+        <ion-textarea
+          [(ngModel)]="form.deskripsi"
+          placeholder="Jelaskan tujuan program ini..."
+          rows="3"
+          class="mf-input"
+        ></ion-textarea>
+      </div>
+
+      <div class="mfg">
+        <label>
+          <ion-icon name="grid-outline"></ion-icon>
+          Kategori
+        </label>
+
+        <div class="kat-chips">
+          <div
+            class="kat-chip"
+            *ngFor="let k of kategoris"
+            [class.active]="form.kategori === k"
+            (click)="form.kategori = k"
+          >
+            {{ k }}
+          </div>
+        </div>
+      </div>
+
+      <div class="mfg">
+        <label>
+          <ion-icon name="color-palette-outline"></ion-icon>
+          Ikon Program
+        </label>
+
+        <div class="icon-picker">
+          <div
+            class="icon-opt"
+            *ngFor="let ic of iconOptions"
+            [class.active]="form.icon === ic.name"
+            (click)="form.icon = ic.name"
+          >
+            <ion-icon [name]="ic.name"></ion-icon>
+            <span>{{ ic.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mfg">
+        <label>
+          <ion-icon name="cash-outline"></ion-icon>
+          Target Dana
+        </label>
+
+        <div class="rupiah-wrap">
+          <span class="rp-prefix">Rp</span>
+
+          <ion-input
+            [(ngModel)]="form.target"
+            type="number"
+            placeholder="50000000"
+            class="mf-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="mfg" *ngIf="isEdit">
+        <label>
+          <ion-icon name="trending-up-outline"></ion-icon>
+          Dana Terkumpul
+        </label>
+
+        <div class="rupiah-wrap">
+          <span class="rp-prefix">Rp</span>
+
+          <ion-input
+            [(ngModel)]="form.terkumpul"
+            type="number"
+            class="mf-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="mfg-row">
+        <div class="mfg half">
+          <label>
+            <ion-icon name="calendar-outline"></ion-icon>
+            Mulai
+          </label>
+
+          <ion-input
+            [(ngModel)]="form.tanggalMulai"
+            type="date"
+            class="mf-input"
+          ></ion-input>
+        </div>
+
+        <div class="mfg half">
+          <label>
+            <ion-icon name="calendar-outline"></ion-icon>
+            Selesai
+          </label>
+
+          <ion-input
+            [(ngModel)]="form.tanggalSelesai"
+            type="date"
+            class="mf-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="form-error" *ngIf="formError">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ formError }}
+      </div>
+
+      <div class="form-btns">
+        <ion-button
+          expand="block"
+          class="btn-cancel-form"
+          fill="outline"
+          (click)="closeForm()"
+        >
+          Batal
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          class="btn-save-form"
+          (click)="simpanProgram()"
+        >
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          {{ isEdit ? 'Simpan Perubahan' : 'Tambah Program' }}
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showHapus" (click)="showHapus = false">
+  <div class="hapus-sheet" (click)="$event.stopPropagation()">
+
+    <div class="modal-handle"></div>
+
+    <div class="hapus-body">
+      <div class="hapus-icon">
+        <ion-icon name="trash-outline"></ion-icon>
+      </div>
+
+      <h3>Hapus Program?</h3>
+
+      <p>
+        Program <strong>"{{ hapusTarget?.judul }}"</strong> akan dihapus permanen.
+        Tindakan ini tidak bisa dibatalkan.
+      </p>
+
+      <div class="hapus-btns">
+        <ion-button
+          expand="block"
+          fill="outline"
+          class="btn-hapus-batal"
+          (click)="showHapus = false"
+        >
+          Batal
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          class="btn-hapus-konfirm"
+          (click)="hapusProgram()"
+        >
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Ya, Hapus
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
+</div>

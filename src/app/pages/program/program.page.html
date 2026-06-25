@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Program Infaq</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="program-content">
+
+  <div class="page-hero">
+    <h2>Program <span>Aktif</span></h2>
+    <p>Pilih program yang ingin Anda dukung</p>
+  </div>
+
+  <div class="program-list">
+
+    <div class="prog-card infaqu-card anim-fade-up" *ngFor="let p of programs; let i = index"
+         [ngStyle]="{'animation-delay': (i * 0.1) + 's'}">
+
+      <div class="prog-card-header">
+        <div class="prog-icon-wrap">
+          <ion-icon [name]="p.icon"></ion-icon>
+        </div>
+        <div class="prog-meta">
+          <span class="prog-kategori">{{ p.kategori }}</span>
+          <h3 class="prog-judul">{{ p.judul }}</h3>
+        </div>
+        <span class="prog-pct" [class.done]="getPercentage(p) >= 100">
+          {{ getPercentage(p) }}%
+        </span>
+      </div>
+
+      <p class="prog-desc">{{ p.deskripsi }}</p>
+
+      <div class="prog-progress">
+        <div class="prog-fill" [style.width.%]="getPercentage(p)"></div>
+      </div>
+
+      <div class="prog-stats">
+        <div class="prog-stat">
+          <span class="stat-l">Terkumpul</span>
+          <span class="stat-v green">{{ p.terkumpul | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        </div>
+        <div class="prog-stat">
+          <span class="stat-l">Target</span>
+          <span class="stat-v">{{ p.target | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="prog-btn" (click)="donasiKe(p)">
+        <ion-icon name="heart-outline" slot="start"></ion-icon>
+        Donasi ke Program Ini
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

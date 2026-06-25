@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/splash" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Admin Panel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-content" [fullscreen]="true">
+
+  <div class="admin-bg">
+    <div class="admin-orb orb-1"></div>
+    <div class="admin-orb orb-2"></div>
+  </div>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-logo anim-fade-up">
+      <div class="shield-ring">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+      <h1 class="admin-title">INFAQU</h1>
+      <p class="admin-subtitle">Admin Panel</p>
+    </div>
+
+    <div class="admin-card anim-fade-up anim-delay-2">
+      <h2>Masuk Administrator</h2>
+      <p class="admin-desc">Akses terbatas untuk pengelola INFAQU</p>
+
+      <div class="error-box" *ngIf="showError">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>Username atau password salah. Silakan coba lagi.</span>
+      </div>
+
+      <div class="admin-input-group">
+        <label>
+          <ion-icon name="person-outline"></ion-icon>
+          Username
+        </label>
+        <ion-input
+          [(ngModel)]="username"
+          placeholder="Masukkan username"
+          type="text"
+          class="admin-input"
+          (keyup.enter)="login()"
+        ></ion-input>
+      </div>
+
+      <div class="admin-input-group">
+        <label>
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          Password
+        </label>
+        <div class="pass-wrap">
+          <ion-input
+            [(ngModel)]="password"
+            [type]="showPass ? 'text' : 'password'"
+            placeholder="Masukkan password"
+            class="admin-input"
+            (keyup.enter)="login()"
+          ></ion-input>
+          <ion-button fill="clear" class="pass-toggle" (click)="showPass = !showPass">
+            <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+    
+
+      <ion-button
+        expand="block"
+        class="admin-login-btn"
+        (click)="login()"
+        [disabled]="!username || !password"
+      >
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Masuk sebagai Admin
+      </ion-button>
+
+    </div>
+
+    <p class="back-text">
+      <ion-button fill="clear" size="small" routerLink="/splash">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke halaman utama
+      </ion-button>
+    </p>
+
+  </div>
+
+</ion-content>

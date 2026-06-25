@@ -1,2 +1,55 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+// ============================================
+// INFAQU - Tema Hijau Gold Elegan
+// ============================================
+
+:root {
+  // Brand Colors
+  --infaqu-green-dark:    #0d4f2e;
+  --infaqu-green:         #1a7a47;
+  --infaqu-green-mid:     #22913a;  
+  --infaqu-green-light:   #2db85a;
+  --infaqu-green-pale:    #e8f5ee;
+
+  --infaqu-gold-dark:     #8a6500;
+  --infaqu-gold:          #c9a227;
+  --infaqu-gold-mid:      #d4af37;
+  --infaqu-gold-light:    #f0d060;
+  --infaqu-gold-pale:     #fdf8e8;
+
+  --infaqu-bg:            #f4f8f5;
+  --infaqu-bg-dark:       #0a3d24;
+  --infaqu-card:          #ffffff;
+  --infaqu-text:          #1a2e22;
+  --infaqu-text-muted:    #5a7a65;
+  --infaqu-border:        #d0e8d8;
+  --infaqu-shadow:        rgba(26, 122, 71, 0.15);
+
+  // Gradients
+  --gradient-green: linear-gradient(135deg, #0d4f2e 0%, #1a7a47 50%, #22913a 100%);
+  --gradient-gold:  linear-gradient(135deg, #8a6500 0%, #c9a227 60%, #f0d060 100%);
+  --gradient-hero:  linear-gradient(160deg, #0a3d24 0%, #1a7a47 40%, #0d4f2e 100%);
+  --gradient-card:  linear-gradient(135deg, rgba(201,162,39,0.08) 0%, rgba(26,122,71,0.05) 100%);
+
+  // Ionic Overrides
+  --ion-color-primary:          #1a7a47;
+  --ion-color-primary-rgb:      26, 122, 71;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade:    #0d4f2e;
+  --ion-color-primary-tint:     #2db85a;
+
+  --ion-color-secondary:          #c9a227;
+  --ion-color-secondary-rgb:      201, 162, 39;
+  --ion-color-secondary-contrast: #1a2e22;
+  --ion-color-secondary-shade:    #8a6500;
+  --ion-color-secondary-tint:     #f0d060;
+
+  --ion-background-color:         #f4f8f5;
+  --ion-text-color:               #1a2e22;
+  --ion-toolbar-background:       #1a7a47;
+  --ion-toolbar-color:            #ffffff;
+
+  --ion-font-family: 'Poppins', sans-serif;
+}

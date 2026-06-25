@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tentang Aplikasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tentang-content">
+
+  <div class="app-hero">
+    <div class="app-logo-ring">
+      <div class="app-logo-inner">
+        <span>☽</span>
+      </div>
+    </div>
+    <h1 class="app-name">INFAQU</h1>
+    <p class="app-tagline">Infaq Dimana Saja</p>
+    <span class="app-version">Versi 1.0.0</span>
+  </div>
+
+  <div class="tentang-wrapper">
+
+    <div class="info-card anim-fade-up">
+      <div class="info-card-header">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <h3>Tentang INFAQU</h3>
+      </div>
+      <p>
+        <strong>INFAQU</strong> adalah platform digital yang memudahkan umat Muslim
+        untuk menunaikan infaq, sedekah, dan zakat kapan saja dan di mana saja.
+        Kami berkomitmen untuk menyalurkan setiap amanah dengan transparan,
+        amanah, dan tepat sasaran.
+      </p>
+    </div>
+
+    <div class="info-card anim-fade-up anim-delay-1">
+      <div class="info-card-header">
+        <ion-icon name="eye-outline"></ion-icon>
+        <h3>Visi & Misi</h3>
+      </div>
+      <div class="vm-item">
+        <span class="vm-label">Visi</span>
+        <p>Menjadi platform infaq digital terpercaya yang menghubungkan
+           dermawan dengan penerima manfaat secara transparan dan amanah.</p>
+      </div>
+      <div class="vm-item">
+        <span class="vm-label">Misi</span>
+        <ul>
+          <li>Memudahkan akses berinfaq melalui teknologi digital</li>
+          <li>Menyalurkan dana dengan transparan dan akuntabel</li>
+          <li>Memberdayakan masyarakat yang membutuhkan</li>
+          <li>Menjaga kepercayaan setiap donatur</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-card anim-fade-up anim-delay-2">
+      <div class="info-card-header">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <h3>Fitur Unggulan</h3>
+      </div>
+      <div class="fitur-grid">
+        <div class="fitur-item" *ngFor="let f of fiturs">
+          <div class="fitur-icon" [style.background]="f.bg">
+            <ion-icon [name]="f.icon"></ion-icon>
+          </div>
+          <span class="fitur-nama">{{ f.nama }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card anim-fade-up anim-delay-3">
+      <div class="info-card-header">
+        <ion-icon name="call-outline"></ion-icon>
+        <h3>Hubungi Kami</h3>
+      </div>
+      <div class="kontak-list">
+        <div class="kontak-item" *ngFor="let k of kontaks">
+          <div class="kontak-icon">
+            <ion-icon [name]="k.icon"></ion-icon>
+          </div>
+          <div class="kontak-info">
+            <span class="kontak-label">{{ k.label }}</span>
+            <span class="kontak-val">{{ k.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sertif-card anim-fade-up anim-delay-4">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <div>
+        <h4>Terdaftar & Tersertifikasi</h4>
+        <p>INFAQU telah terdaftar di Kementerian Agama RI dan berizin resmi sebagai lembaga pengelola ZIS.</p>
+      </div>
+    </div>
+
+    <div class="app-footer anim-fade-up anim-delay-5">
+      <p>Dibuat dengan ❤️ untuk Umat Islam</p>
+      <p class="footer-copy">© 2026 INFAQU. All rights reserved.</p>
+    </div>
+
+  </div>
+
+</ion-content>

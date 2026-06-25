@@ -1,0 +1,205 @@
+<ion-header>
+  <ion-toolbar class="admin-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin-dashboard" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Kelola Donasi</ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="selected.length > 0" (click)="showBulkMenu()">
+        <ion-icon name="checkmark-done-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="kelola-content">
+
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <ion-input
+        [(ngModel)]="searchQuery"
+        placeholder="Cari nama donatur..."
+        class="search-input"
+        (ionInput)="applyFilter()"
+      ></ion-input>
+      <ion-button fill="clear" size="small" *ngIf="searchQuery" (click)="clearSearch()">
+        <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="status-tabs">
+      <div
+        class="stab"
+        *ngFor="let t of filterTabs"
+        [class.active]="activeFilter === t.key"
+        (click)="setFilter(t.key)"
+      >
+        {{ t.label }}
+        <span class="stab-count" *ngIf="t.count > 0">{{ t.count }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bulk-hint" *ngIf="selected.length > 0">
+    <ion-icon name="checkbox-outline"></ion-icon>
+    <span>{{ selected.length }} dipilih</span>
+    <ion-button fill="clear" size="small" (click)="clearSelection()">Batalkan</ion-button>
+  </div>
+
+  <div class="donasi-list" *ngIf="filtered.length > 0">
+    <div
+      class="donasi-card"
+      *ngFor="let d of filtered; let i = index; trackBy: trackById"
+      [class.selected]="isSelected(d.id)"
+      [ngStyle]="{'animation-delay': (i*0.04)+'s'}"
+    >
+      <div class="card-select" (click)="toggleSelect(d.id)">
+        <div class="check-circle" [class.checked]="isSelected(d.id)">
+          <ion-icon name="checkmark-outline" *ngIf="isSelected(d.id)"></ion-icon>
+        </div>
+      </div>
+
+      <div class="card-body" (click)="openDetail(d)">
+        <div class="card-top">
+          <div class="card-av">{{ d.nama.charAt(0).toUpperCase() }}</div>
+          <div class="card-meta">
+            <span class="card-nama">{{ d.nama }}</span>
+            <span class="card-kat">{{ d.kategori }}</span>
+            <span class="card-tgl">{{ d.tanggal | date:'dd MMM yyyy · HH:mm' }}</span>
+          </div>
+          <div class="card-right">
+            <span class="card-nom">{{ d.nominal | currency:'IDR':'Rp ':'1.0-0' }}</span>
+            <span class="card-status" [class]="d.status">{{ getStatusLabel(d.status) }}</span>
+          </div>
+        </div>
+
+        <div class="card-extra" *ngIf="d.penyaluranKe || d.catatanAdmin">
+          <span *ngIf="d.penyaluranKe">📍 {{ d.penyaluranKe }}</span>
+          <span *ngIf="d.catatanAdmin">💬 {{ d.catatanAdmin }}</span>
+        </div>
+
+       
+        <div class="card-foto" *ngIf="d.buktiFoto">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>Bukti transfer tersedia</span>
+        </div>
+
+        <div class="card-actions" (click)="$event.stopPropagation()">
+          <ion-button
+            *ngFor="let act of actionsMap[d.id]"
+            [fill]="act.fill"
+            size="small"
+            [class]="'act-btn act-' + act.status"
+            (click)="quickUpdate(d, act.status)"
+          >
+            <ion-icon [name]="act.icon" slot="start"></ion-icon>
+            {{ act.label }}
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-kelola" *ngIf="filtered.length === 0">
+    <ion-icon name="search-outline"></ion-icon>
+    <p>Tidak ada donasi {{ activeFilter !== 'all' ? 'dengan status ini' : '' }}</p>
+  </div>
+</ion-content>
+
+
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-sheet" (click)="$event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h3>Detail Donasi</h3>
+      <ion-button fill="clear" (click)="closeModal()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="modal-body" *ngIf="selectedDonasi">
+      <div class="detail-card">
+        <div class="detail-av-row">
+          <div class="detail-av">{{ selectedDonasi.nama.charAt(0).toUpperCase() }}</div>
+          <div>
+            <h4>{{ selectedDonasi.nama }}</h4>
+            <p>{{ selectedDonasi.kategori }} · {{ selectedDonasi.tanggal | date:'dd MMMM yyyy, HH:mm' }}</p>
+          </div>
+        </div>
+        <div class="detail-nom">{{ selectedDonasi.nominal | currency:'IDR':'Rp ':'1.0-0' }}</div>
+        <span class="detail-status" [class]="selectedDonasi.status">
+          {{ getStatusLabel(selectedDonasi.status) }}
+        </span>
+      </div>
+
+      
+      <div class="detail-foto" *ngIf="selectedDonasi.buktiFoto">
+        <p class="detail-section-title">
+          <ion-icon name="image-outline"></ion-icon> Bukti Transfer
+        </p>
+        <ion-img [src]="selectedDonasi.buktiFoto" class="bukti-img"></ion-img>
+      </div>
+
+      <div class="modal-divider">
+        <ion-icon name="shield-outline"></ion-icon>
+        <span>Update Status</span>
+      </div>
+
+      <div class="status-selector">
+        <div
+          class="status-opt"
+          *ngFor="let s of allStatuses"
+          [class.active]="newStatus === s.key"
+          [class]="'sopt-' + s.key"
+          (click)="newStatus = s.key"
+        >
+          <ion-icon [name]="s.icon"></ion-icon>
+          <div>
+            <strong>{{ s.label }}</strong>
+            <span>{{ s.desc }}</span>
+          </div>
+          <div class="sopt-check" *ngIf="newStatus === s.key">
+            <ion-icon name="checkmark-circle"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-input-group" *ngIf="newStatus === 'disalurkan'">
+        <label><ion-icon name="location-outline"></ion-icon> Disalurkan Kepada</label>
+        <ion-input [(ngModel)]="inputPenyaluran" placeholder="Nama Panti/Lokasi" class="modal-input"></ion-input>
+      </div>
+
+      <div class="modal-input-group">
+        <label><ion-icon name="chatbubble-outline"></ion-icon> Catatan Admin</label>
+        <ion-textarea [(ngModel)]="inputCatatan" placeholder="Catatan opsional..." rows="2" class="modal-input"></ion-textarea>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="modal-save-btn"
+        [class]="'save-' + newStatus"
+        (click)="saveUpdate()"
+      >
+        <ion-icon name="save-outline" slot="start"></ion-icon> Simpan Perubahan
+      </ion-button>
+    </div>
+  </div>
+</div>
+
+
+<div class="bulk-overlay" *ngIf="showBulkSheet" (click)="showBulkSheet = false">
+  <div class="bulk-sheet" (click)="$event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <h3>Update {{ selected.length }} Donasi</h3>
+    <div class="bulk-input-group">
+      <label><ion-icon name="chatbubble-outline"></ion-icon> Catatan</label>
+      <ion-input [(ngModel)]="bulkCatatan" placeholder="Catatan masal (opsional)" class="modal-input"></ion-input>
+    </div>
+    <div class="bulk-btn-grid">
+      <ion-button expand="block" class="bulk-btn diproses" (click)="bulkAction('diproses')">Proses</ion-button>
+      <ion-button expand="block" class="bulk-btn disalurkan" (click)="bulkAction('disalurkan')">Salurkan</ion-button>
+      <ion-button expand="block" class="bulk-btn ditolak" (click)="bulkAction('ditolak')">Tolak</ion-button>
+    </div>
+  </div>
+</div>

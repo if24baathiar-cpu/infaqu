@@ -1,0 +1,155 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>INFAQU</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showLogoutAlert()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content" [fullscreen]="true">
+
+  <div class="hero-banner">
+    <div class="hero-bg">
+      <div class="hero-orb"></div>
+    </div>
+
+    <div class="hero-body">
+      <div class="user-info anim-fade-up">
+        <div class="user-avatar">{{ inisial }}</div>
+        <div>
+          <p class="greeting">Assalamu'alaikum 👋</p>
+          <h2 class="user-name">{{ namaUser }}</h2>
+        </div>
+      </div>
+
+      <div class="hero-stats anim-fade-up anim-delay-2">
+        <div class="stat-item">
+          <span class="stat-label">Total Donasi</span>
+
+          <span class="stat-value" *ngIf="totalDonasi > 0; else totalDonasiLoading">
+            {{ totalDonasi | currency:'IDR':'Rp ':'1.0-0' }}
+          </span>
+
+          <ng-template #totalDonasiLoading>
+            <span class="stat-value">Memuat...</span>
+          </ng-template>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-item">
+          <span class="stat-label">Donatur</span>
+
+          <span class="stat-value" *ngIf="jumlahDonatur > 0; else donaturLoading">
+            {{ jumlahDonatur }}
+          </span>
+
+          <ng-template #donaturLoading>
+            <span class="stat-value">...</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrapper">
+
+    <div class="section-header anim-fade-up anim-delay-2">
+      <h3 class="section-title">Menu Utama</h3>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="menu-grid anim-fade-up anim-delay-3">
+
+      <div class="menu-card" (click)="goTo('donasi')">
+        <div class="menu-icon-wrap" style="background: linear-gradient(135deg,#1a7a47,#2db85a)">
+          <ion-icon name="heart-outline"></ion-icon>
+        </div>
+        <span class="menu-label">Donasi</span>
+        <p class="menu-desc">Tunaikan infaq Anda</p>
+      </div>
+
+      <div class="menu-card" (click)="goTo('program')">
+        <div class="menu-icon-wrap" style="background: linear-gradient(135deg,#c9a227,#f0d060)">
+          <ion-icon name="ribbon-outline"></ion-icon>
+        </div>
+        <span class="menu-label">Program</span>
+        <p class="menu-desc">Program infaq aktif</p>
+      </div>
+
+      <div class="menu-card" (click)="goTo('laporan')">
+        <div class="menu-icon-wrap" style="background: linear-gradient(135deg,#0d4f2e,#1a7a47)">
+          <ion-icon name="bar-chart-outline"></ion-icon>
+        </div>
+        <span class="menu-label">Laporan</span>
+        <p class="menu-desc">Penyaluran dana</p>
+      </div>
+
+      <div class="menu-card" (click)="goTo('tentang')">
+        <div class="menu-icon-wrap" style="background: linear-gradient(135deg,#8a6500,#c9a227)">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </div>
+        <span class="menu-label">Tentang</span>
+        <p class="menu-desc">Info aplikasi</p>
+      </div>
+
+    </div>
+
+    <div class="section-header anim-fade-up anim-delay-3">
+      <h3 class="section-title">Program Unggulan</h3>
+      <div class="section-line"></div>
+      <ion-button fill="clear" size="small" (click)="goTo('program')">Lihat semua</ion-button>
+    </div>
+
+    <div class="program-scroll anim-fade-up anim-delay-4">
+      <div class="program-chip" *ngFor="let p of programs">
+        <div class="program-chip-header">
+          <ion-icon [name]="p.icon" class="chip-icon"></ion-icon>
+          <span class="chip-badge">{{ p.kategori }}</span>
+        </div>
+
+        <h4 class="chip-title">{{ p.judul }}</h4>
+
+        <div class="chip-progress-bar">
+          <div class="chip-progress-fill" [style.width.%]="getPercentage(p)"></div>
+        </div>
+
+        <div class="chip-stats">
+          <span>{{ p.terkumpul | currency:'IDR':'Rp ':'1.0-0' }}</span>
+          <span class="chip-pct">{{ getPercentage(p) }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header anim-fade-up anim-delay-4">
+      <h3 class="section-title">Infaq Terkini</h3>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="recent-list anim-fade-up anim-delay-5" *ngIf="recentDonasi.length > 0">
+      <div class="recent-item" *ngFor="let d of recentDonasi">
+        <div class="recent-avatar">{{ d.nama.charAt(0) }}</div>
+
+        <div class="recent-info">
+          <span class="recent-name">{{ d.nama }}</span>
+          <span class="recent-cat">{{ d.kategori }}</span>
+        </div>
+
+        <span class="recent-nominal">
+          {{ d.nominal | currency:'IDR':'Rp ':'1.0-0' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="empty-state anim-fade-up anim-delay-5" *ngIf="recentDonasi.length === 0">
+      <ion-icon name="leaf-outline"></ion-icon>
+      <p>Belum ada donasi. Jadilah yang pertama berinfaq!</p>
+      <ion-button class="btn-primary" (click)="goTo('donasi')">Donasi Sekarang</ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "276098093160",
+    "project_id": "infaqu-e173e",
+    "storage_bucket": "infaqu-e173e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276098093160:android:9943eb5f83e7f80f646bdd",
+        "android_client_info": {
+          "package_name": "com.basthiar.infaq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhyU7hwlMDktzpAq6QLaPU5u1SXXqOYAY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

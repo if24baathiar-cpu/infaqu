@@ -1,0 +1,72 @@
+<ion-content class="splash-content" [fullscreen]="true">
+
+  <div class="bg-overlay">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="geo geo-1"></div>
+    <div class="geo geo-2"></div>
+  </div>
+
+  <div class="splash-wrapper">
+
+    <div class="brand-section anim-fade-up">
+      <div class="logo-ring">
+        <div class="logo-inner">
+          <span class="logo-icon">☽</span>
+        </div>
+      </div>
+      <h1 class="brand-name">INFAQU</h1>
+      <p class="brand-tagline">Infaq Dimana Saja</p>
+      <div class="gold-divider">
+        <ion-icon name="diamond-outline"></ion-icon>
+      </div>
+    </div>
+
+    <div class="login-card anim-fade-up anim-delay-2" *ngIf="!showWelcome">
+      <h2 class="login-title">Assalamu'alaikum 👋</h2>
+      <p class="login-subtitle">Masukkan nama Anda untuk mulai berinfaq</p>
+
+      <div class="input-group">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input
+          [(ngModel)]="namaInput"
+          placeholder="Nama lengkap Anda"
+          type="text"
+          class="nama-input"
+          (keyup.enter)="loginUser()"
+        ></ion-input>
+      </div>
+
+      <ion-button expand="block" class="btn-primary login-btn" (click)="loginUser()">
+        <ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon>
+        Mulai Berinfaq
+      </ion-button>
+
+      <div class="admin-link">
+        <ion-button fill="clear" size="small" (click)="goAdminLogin()">
+          <ion-icon name="shield-outline" slot="start"></ion-icon>
+          Masuk sebagai Admin
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="welcome-card anim-fade-up" *ngIf="showWelcome">
+      <div class="welcome-avatar">
+        <span>{{ namaInisial }}</span>
+      </div>
+      <h2 class="welcome-title">Ahlan wa Sahlan!</h2>
+      <p class="welcome-nama">Halo, <strong>{{ namaUser }}</strong> 🌿</p>
+      <p class="welcome-quote">"Barang siapa yang bersedekah, maka Allah akan melipatgandakan pahalanya."</p>
+      <ion-button expand="block" class="btn-gold welcome-btn" (click)="goHome()">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Masuk ke Beranda
+      </ion-button>
+    </div>
+
+    <p class="footer-text anim-fade-up anim-delay-5">
+      Bersedekah adalah investasi terbaik dunia & akhirat
+    </p>
+
+  </div>
+
+</ion-content>

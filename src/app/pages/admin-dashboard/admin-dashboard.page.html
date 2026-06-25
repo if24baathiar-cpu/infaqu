@@ -1,0 +1,198 @@
+<ion-header>
+  <ion-toolbar class="admin-toolbar">
+    <ion-title>
+      <span class="admin-badge">ADMIN</span>
+      Dashboard
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-dash-content">
+
+  
+  <div class="admin-hero">
+    <div class="admin-hero-bg"></div>
+    <div class="admin-hero-body">
+      <div class="admin-info anim-fade-up">
+        <div class="admin-avatar">A</div>
+        <div>
+          <p class="admin-role">Administrator INFAQU</p>
+          <h2 class="admin-name">{{ namaAdmin }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="stat-grid anim-fade-up anim-delay-1">
+
+    <div class="stat-card total">
+      <div class="stat-icon-wrap">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Total Terkumpul</span>
+        <span class="stat-big">{{ stat.totalNominal | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        <span class="stat-sub">{{ stat.total }} donasi masuk</span>
+      </div>
+    </div>
+
+    <div class="stat-card disalurkan">
+      <div class="stat-icon-wrap">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Tersalurkan</span>
+        <span class="stat-big">{{ stat.nominalDisalurkan | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        <span class="stat-sub">{{ stat.disalurkan }} donasi</span>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="counter-row anim-fade-up anim-delay-2">
+
+    <div class="counter-item pending" (click)="goKelola('pending')">
+      <span class="counter-num">{{ stat.pending }}</span>
+      <span class="counter-lbl">Menunggu</span>
+      <div class="counter-dot"></div>
+    </div>
+
+    <div class="counter-item diproses" (click)="goKelola('diproses')">
+      <span class="counter-num">{{ stat.diproses }}</span>
+      <span class="counter-lbl">Diproses</span>
+      <div class="counter-dot"></div>
+    </div>
+
+    <div class="counter-item disalurkan" (click)="goKelola('disalurkan')">
+      <span class="counter-num">{{ stat.disalurkan }}</span>
+      <span class="counter-lbl">Tersalurkan</span>
+      <div class="counter-dot"></div>
+    </div>
+
+    <div class="counter-item ditolak" (click)="goKelola('ditolak')">
+      <span class="counter-num">{{ stat.ditolak }}</span>
+      <span class="counter-lbl">Ditolak</span>
+      <div class="counter-dot"></div>
+    </div>
+
+  </div>
+
+  
+  <div class="section-wrapper">
+
+    <div class="section-header">
+      <h3 class="section-title">Kelola Donasi</h3>
+      <div class="section-line"></div>
+    </div>
+
+    
+    <div class="pending-alert anim-fade-up anim-delay-2" *ngIf="stat.pending > 0">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <div>
+        <strong>{{ stat.pending }} donasi menunggu verifikasi!</strong>
+        <p>Segera review dan update statusnya.</p>
+      </div>
+      <ion-button fill="clear" size="small" (click)="goKelola('pending')">
+        Review →
+      </ion-button>
+    </div>
+
+    
+    <div class="quick-actions anim-fade-up anim-delay-3">
+
+      <div class="qa-card" (click)="goKelola('all')">
+        <div class="qa-icon" style="background:linear-gradient(135deg,#1a7a47,#2db85a)">
+          <ion-icon name="list-outline"></ion-icon>
+        </div>
+        <div class="qa-info">
+          <h4>Semua Donasi</h4>
+          <p>Lihat & kelola seluruh data donasi</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="qa-arrow"></ion-icon>
+      </div>
+
+      <div class="qa-card" (click)="goKelola('pending')">
+        <div class="qa-icon" style="background:linear-gradient(135deg,#856404,#ffc107)">
+          <ion-icon name="time-outline"></ion-icon>
+        </div>
+        <div class="qa-info">
+          <h4>Donasi Pending</h4>
+          <p>{{ stat.pending }} donasi perlu diverifikasi</p>
+        </div>
+        <span class="qa-badge pending" *ngIf="stat.pending > 0">{{ stat.pending }}</span>
+        <ion-icon name="chevron-forward-outline" class="qa-arrow"></ion-icon>
+      </div>
+
+      <div class="qa-card" (click)="goKelola('diproses')">
+        <div class="qa-icon" style="background:linear-gradient(135deg,#004085,#0d6efd)">
+          <ion-icon name="sync-outline"></ion-icon>
+        </div>
+        <div class="qa-info">
+          <h4>Sedang Diproses</h4>
+          <p>{{ stat.diproses }} donasi dalam proses penyaluran</p>
+        </div>
+        <span class="qa-badge diproses" *ngIf="stat.diproses > 0">{{ stat.diproses }}</span>
+        <ion-icon name="chevron-forward-outline" class="qa-arrow"></ion-icon>
+      </div>
+
+      <div class="qa-card" (click)="goKelola('disalurkan')">
+        <div class="qa-icon" style="background:linear-gradient(135deg,#0d4f2e,#1a7a47)">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+        </div>
+        <div class="qa-info">
+          <h4>Sudah Tersalurkan</h4>
+          <p>{{ stat.disalurkan }} donasi telah sampai tujuan</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="qa-arrow"></ion-icon>
+      </div>
+
+      <div class="qa-card" (click)="goProgram()">
+        <div class="qa-icon" style="background:linear-gradient(135deg,#c9a227,#f0d060)">
+          <ion-icon name="ribbon-outline"></ion-icon>
+        </div>
+        <div class="qa-info">
+          <h4>Kelola Program</h4>
+          <p>Tambah, edit, hapus program infaq</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="qa-arrow"></ion-icon>
+      </div>
+
+    </div>
+
+
+    <div class="section-header" style="margin-top:20px">
+      <h3 class="section-title">Donasi Terbaru</h3>
+      <div class="section-line"></div>
+      <ion-button fill="clear" size="small" (click)="goKelola('all')">Semua</ion-button>
+    </div>
+
+    <div class="recent-admin anim-fade-up anim-delay-4" *ngIf="donasiTerbaru.length > 0">
+      <div class="ra-item" *ngFor="let d of donasiTerbaru" (click)="goDetail(d.id)">
+        <div class="ra-av">{{ d.nama.charAt(0).toUpperCase() }}</div>
+        <div class="ra-info">
+          <span class="ra-nama">{{ d.nama }}</span>
+          <span class="ra-kat">{{ d.kategori }} · {{ d.tanggal | date:'dd MMM' }}</span>
+        </div>
+        <div class="ra-right">
+          <span class="ra-nom">{{ d.nominal | currency:'IDR':'Rp ':'1.0-0' }}</span>
+          <span class="status-mini" [class]="d.status">{{ getStatusLabel(d.status) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-admin" *ngIf="donasiTerbaru.length === 0">
+      <ion-icon name="leaf-outline"></ion-icon>
+      <p>Belum ada donasi masuk</p>
+    </div>
+
+  </div>
+
+</ion-content>
+

@@ -1,0 +1,117 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Laporan Penyaluran</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="laporan-content">
+
+  <div class="page-hero">
+    <h2>Laporan <span>Transparan</span></h2>
+    <p>Semua dana tersalurkan secara amanah</p>
+  </div>
+
+  <div class="summary-row anim-fade-up">
+    <div class="sum-card green">
+      <ion-icon name="trending-up-outline"></ion-icon>
+      <div>
+        <span class="sum-label">Total Terkumpul</span>
+        <span class="sum-val">{{ totalTerkumpul | currency:'IDR':'Rp ':'1.0-0' }}</span>
+      </div>
+    </div>
+    <div class="sum-card gold">
+      <ion-icon name="people-outline"></ion-icon>
+      <div>
+        <span class="sum-label">Donatur</span>
+        <span class="sum-val">{{ jumlahDonatur }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-tabs anim-fade-up anim-delay-1">
+    <div class="tab-chip"
+         *ngFor="let t of tabs"
+         [class.active]="activeTab === t.key"
+         (click)="activeTab = t.key">
+      {{ t.label }}
+    </div>
+  </div>
+
+  <div class="section-content" *ngIf="activeTab === 'kategori'">
+    <div class="kat-card anim-fade-up" *ngFor="let k of perKategori; let i = index"
+         [ngStyle]="{'animation-delay': (i*0.08)+'s'}">
+      <div class="kat-info">
+        <span class="kat-dot"></span>
+        <span class="kat-nama">{{ k.nama }}</span>
+      </div>
+      <div class="kat-bar-wrap">
+        <div class="kat-bar">
+          <div class="kat-fill" [style.width.%]="k.pct"></div>
+        </div>
+        <span class="kat-pct">{{ k.pct }}%</span>
+      </div>
+      <span class="kat-val">{{ k.total | currency:'IDR':'Rp ':'1.0-0' }}</span>
+    </div>
+
+    <div class="empty-lap" *ngIf="perKategori.length === 0">
+      <ion-icon name="pie-chart-outline"></ion-icon>
+      <p>Belum ada data donasi</p>
+    </div>
+  </div>
+
+  <div class="section-content" *ngIf="activeTab === 'program'">
+    <div class="prog-lap-card anim-fade-up" *ngFor="let p of programs; let i = index"
+         [ngStyle]="{'animation-delay': (i*0.08)+'s'}">
+      <div class="prog-lap-header">
+        <ion-icon [name]="p.icon" class="prog-lap-icon"></ion-icon>
+        <div>
+          <span class="prog-lap-kategori">{{ p.kategori }}</span>
+          <h4 class="prog-lap-judul">{{ p.judul }}</h4>
+        </div>
+        <span class="prog-lap-pct">{{ getPercentage(p) }}%</span>
+      </div>
+      <div class="prog-lap-bar">
+        <div class="prog-lap-fill" [style.width.%]="getPercentage(p)"></div>
+      </div>
+      <div class="prog-lap-footer">
+        <span class="lap-green">{{ p.terkumpul | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        <span class="lap-muted">dari {{ p.target | currency:'IDR':'Rp ':'1.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-content" *ngIf="activeTab === 'riwayat'">
+    <div class="riwayat-item anim-fade-up" *ngFor="let d of semuaDonasi; let i = index"
+         [ngStyle]="{'animation-delay': (i*0.05)+'s'}">
+      <div class="riwayat-left">
+        <div class="riwayat-avatar">{{ d.nama.charAt(0).toUpperCase() }}</div>
+        <div class="riwayat-info">
+          <span class="riwayat-nama">{{ d.nama }}</span>
+          <span class="riwayat-kat">{{ d.kategori }}</span>
+          <span class="riwayat-tgl">{{ d.tanggal | date:'dd MMM yyyy, HH:mm' }}</span>
+          <span class="riwayat-salur" *ngIf="d.penyaluranKe">
+            📍 {{ d.penyaluranKe }}
+          </span>
+          <span class="riwayat-catatan" *ngIf="d.catatanAdmin">
+            💬 {{ d.catatanAdmin }}
+          </span>
+          <span class="riwayat-update" *ngIf="d.tanggalUpdate">
+            Diperbarui: {{ d.tanggalUpdate | date:'dd MMM yyyy' }}
+          </span>
+        </div>
+      </div>
+      <div class="riwayat-right">
+        <span class="riwayat-nominal">{{ d.nominal | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        <span class="status-badge" [class]="d.status">{{ getStatusLabel(d.status) }}</span>
+      </div>
+    </div>
+    <div class="empty-lap" *ngIf="semuaDonasi.length === 0">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <p>Belum ada riwayat donasi</p>
+    </div>
+  </div>
+
+</ion-content>

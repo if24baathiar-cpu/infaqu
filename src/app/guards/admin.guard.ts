@@ -1,0 +1,12 @@
+import { inject } from '@angular/core';
+import { Router, CanActivateFn } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+
+export const adminGuard: CanActivateFn = () => {
+  const auth   = inject(AuthService);
+  const router = inject(Router);
+  // Harus login DAN harus admin
+  if (auth.isLoggedIn() && auth.isAdmin()) return true;
+  router.navigateByUrl('/admin-login');
+  return false;
+};

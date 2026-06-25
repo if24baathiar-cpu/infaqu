@@ -1,0 +1,165 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Form Donasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="donasi-content">
+
+  <div class="page-hero">
+    <div class="hero-text">
+      <h2>Tunaikan Infaq<br><span>Anda Hari Ini</span></h2>
+      <p>Setiap kebaikan akan dibalas dengan berlipat ganda</p>
+    </div>
+    <div class="hero-badge">
+      <ion-icon name="heart"></ion-icon>
+    </div>
+  </div>
+
+  <div class="form-wrapper">
+
+    <div class="success-card anim-fade-up" *ngIf="submitted">
+      <ion-icon name="checkmark-circle" class="success-icon"></ion-icon>
+      <h3>Jazakallahu Khairan!</h3>
+      <p>Donasi Anda sebesar <strong>{{ nominalInput | currency:'IDR':'Rp ':'1.0-0' }}</strong> telah kami terima.</p>
+      <ion-button expand="block" class="btn-primary" (click)="resetForm()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Donasi Lagi
+      </ion-button>
+    </div>
+
+    <form class="donasi-form" *ngIf="!submitted">
+
+      <div class="form-group anim-fade-up">
+        <label class="form-label">
+          <ion-icon name="person-outline"></ion-icon>
+          Nama Donatur
+        </label>
+        <ion-input
+          [(ngModel)]="namaInput" name="nama"
+          placeholder="Masukkan nama lengkap"
+          class="form-input"
+        ></ion-input>
+        <p class="form-hint">Biarkan kosong untuk donasi anonim</p>
+      </div>
+
+      <div class="form-group anim-fade-up anim-delay-1">
+        <label class="form-label">
+          <ion-icon name="ribbon-outline"></ion-icon>
+          Program Infaq
+        </label>
+        <div class="program-selector">
+          <div
+            class="prog-option"
+            *ngFor="let p of programs"
+            [class.selected]="selectedProgram === p.id"
+            (click)="selectProgram(p.id)"
+          >
+            <ion-icon [name]="p.icon"></ion-icon>
+            <span>{{ p.judul }}</span>
+            <div class="prog-check" *ngIf="selectedProgram === p.id">
+              <ion-icon name="checkmark-circle"></ion-icon>
+            </div>
+          </div>
+          <div
+            class="prog-option"
+            [class.selected]="selectedProgram === 'umum'"
+            (click)="selectProgram('umum')"
+          >
+            <ion-icon name="gift-outline"></ion-icon>
+            <span>Infaq Umum</span>
+            <div class="prog-check" *ngIf="selectedProgram === 'umum'">
+              <ion-icon name="checkmark-circle"></ion-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group anim-fade-up anim-delay-2">
+        <label class="form-label">
+          <ion-icon name="cash-outline"></ion-icon>
+          Nominal Donasi
+        </label>
+        <div class="nominal-presets">
+          <div
+            class="preset-chip"
+            *ngFor="let n of nominalPresets"
+            [class.selected]="nominalInput === n"
+            (click)="nominalInput = n"
+          >Rp {{ n | number }}</div>
+        </div>
+        <div class="nominal-input-wrap">
+          <span class="currency-label">Rp</span>
+          <ion-input
+            [(ngModel)]="nominalInput" name="nominal"
+            type="number"
+            placeholder="Atau masukkan nominal lain"
+            class="nominal-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="form-group anim-fade-up anim-delay-3">
+        <label class="form-label">
+          <ion-icon name="image-outline"></ion-icon>
+          Bukti Transfer <span style="color: red;">*Wajib</span>
+        </label>
+        <div class="upload-area" (click)="triggerFileInput()" [class.has-file]="previewUrl">
+          <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display:none">
+          <div class="upload-placeholder" *ngIf="!previewUrl">
+            <ion-icon name="cloud-upload-outline"></ion-icon>
+            <p>Tap untuk upload bukti transfer</p>
+            <span>JPG, PNG maksimal 5MB</span>
+          </div>
+          <div class="upload-preview" *ngIf="previewUrl">
+            <img [src]="previewUrl" alt="Bukti">
+            <div class="preview-overlay">
+              <ion-icon name="refresh-outline"></ion-icon>
+              <span>Ganti foto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions anim-fade-up anim-delay-4">
+        
+        <ion-button
+          expand="block"
+          class="btn-primary submit-btn"
+          (click)="submitDonasi()"
+          [disabled]="!nominalInput || nominalInput <= 0 || !previewUrl"
+        >
+          <ion-icon name="heart" slot="start"></ion-icon>
+          Kirim Donasi Sekarang
+        </ion-button>
+        <p class="disclaimer">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          Data Anda aman dan terlindungi
+        </p>
+      </div>
+
+    </form>
+
+  </div>
+
+</ion-content>
+
+<ion-card style="border: 2px solid #d4af37; border-radius: 15px;">
+  <ion-card-header style="background: #1b5e20;">
+    <ion-card-subtitle style="color: #d4af37;">REKENING TUJUAN</ion-card-subtitle>
+    <ion-card-title style="color: white; font-size: 1.2rem;">Seabank</ion-card-title>
+  </ion-card-header>
+  <ion-card-content class="ion-padding">
+    <h2 style="color: #1b5e20; letter-spacing: 2px; font-weight: bold;">
+      9019 1070 0734
+    </h2>
+    <p style="color: #666;">Atas Nama: <b>Basthiar Rofil Ahdistyo (pemilik yayasan)</b></p>
+    
+    <ion-note color="medium" style="font-size: 11px;">
+      *Pastikan nominal yang ditransfer sesuai dengan yang Anda input.
+    </ion-note>
+  </ion-card-content>
+</ion-card>
